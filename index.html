@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proyecto Final - Aplicaciones Web</title>
+
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow-x:hidden;
+      padding:20px;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .flor-container{
+      position:relative;
+      width:750px;
+      height:750px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* CENTRO DE LA FLOR */
+    .centro{
+      width:220px;
+      height:220px;
+      background:white;
+      border-radius:50%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,.2);
+      z-index:10;
+    }
+
+    .centro h1{
+      color:#d63384;
+      margin-bottom:10px;
+      font-size:1.6rem;
+    }
+
+    .centro p{
+      color:#444;
+      font-size:.95rem;
+    }
+
+    /* PETALOS */
+    .petalo{
+      position:absolute;
+      width:220px;
+      height:220px;
+      background:rgba(255,255,255,.9);
+      border-radius:50%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      transition:.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .petalo:hover{
+      transform:scale(1.08);
+      background:white;
+    }
+
+    .petalo h2{
+      color:#c2185b;
+      margin-bottom:10px;
+      font-size:1.2rem;
+    }
+
+    .petalo p{
+      font-size:.9rem;
+      color:#444;
+      margin-bottom:15px;
+    }
+
+    .petalo button{
+      padding:10px 18px;
+      border:none;
+      border-radius:30px;
+      background:#d63384;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+      transition:.3s;
+    }
+
+    .petalo button:hover{
+      background:#ad1457;
+    }
+
+    /* POSICIONES FLOR */
+    .p1{ top:0; left:265px; }
+    .p2{ top:160px; right:0; }
+    .p3{ bottom:160px; right:0; }
+    .p4{ bottom:0; left:265px; }
+    .p5{ top:160px; left:0; }
+
+    /* FORMULARIO */
+    .formulario{
+      margin-top:15px;
+      width:100%;
+    }
+
+    .formulario input{
+      width:100%;
+      padding:8px;
+      margin-top:8px;
+      border-radius:10px;
+      border:1px solid #ccc;
+    }
+
+    /* DRAG & DROP */
+    .drag-container{
+      margin-top:15px;
+      text-align:center;
+    }
+
+    .drag-item{
+      width:80px;
+      padding:10px;
+      background:#ff80ab;
+      color:white;
+      border-radius:10px;
+      cursor:grab;
+      margin:auto;
+    }
+
+    .drop-zone{
+      width:100%;
+      height:60px;
+      border:2px dashed #c2185b;
+      border-radius:10px;
+      margin-top:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#c2185b;
+      font-weight:bold;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .flor-container{
+        width:100%;
+        height:auto;
+        display:grid;
+        grid-template-columns:1fr;
+        gap:20px;
+      }
+
+      .petalo,
+      .centro{
+        position:relative;
+        width:100%;
+        height:auto;
+      }
+
+      .p1,.p2,.p3,.p4,.p5{
+        top:auto;
+        bottom:auto;
+        left:auto;
+        right:auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="flor-container">
+
+    <!-- PETALO 1 -->
+    <div class="petalo p1">
+      <h2>Sopa de Letras</h2>
+      <p>Encuentra palabras ocultas.</p>
+      <button onclick="abrirApp('sopa.html')">
+        Abrir
+      </button>
+    </div>
+
+    <!-- PETALO 2 -->
+    <div class="petalo p2">
+      <h2>Crucigrama</h2>
+      <p>Resuelve el crucigrama interactivo.</p>
+      <button onclick="abrirApp('crucigrama.html')">
+        Abrir
+      </button>
+    </div>
+
+    <!-- CENTRO -->
+    <div class="centro">
+      <h1>Proyecto Final</h1>
+      <p>Aplicaciones Web Interactivas</p>
+
+      <!-- FORMULARIO -->
+      <div class="formulario">
+        <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+        <button style="margin-top:10px;" onclick="guardarNombre()">
+          Guardar
+        </button>
+      </div>
+
+      <!-- DRAG & DROP -->
+      <div class="drag-container">
+        <div class="drag-item" draggable="true" id="dragItem">
+          Arrástrame
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          Suelta aquí
+        </div>
+      </div>
+    </div>
+
+    <!-- PETALO 3 -->
+    <div class="petalo p3">
+      <h2>Cuestionario</h2>
+      <p>Toma decisiones y responde preguntas.</p>
+      <button onclick="abrirApp('cuestionario.html')">
+        Abrir
+      </button>
+    </div>
+
+    <!-- PETALO 4 -->
+    <div class="petalo p4">
+      <h2>Juego del Gato</h2>
+      <p>Clásico tres en línea.</p>
+      <button onclick="abrirApp('gato.html')">
+        Abrir
+      </button>
+    </div>
+
+    <!-- PETALO 5 -->
+    <div class="petalo p5">
+      <h2>Rompecabezas</h2>
+      <p>Arma la imagen correctamente.</p>
+      <button onclick="abrirApp('rompecabezas.html')">
+        Abrir
+      </button>
+    </div>
+
+  </div>
+
+<script>
+
+  // ==============================
+  // SWEET ALERT BIENVENIDA
+  // ==============================
+
+  window.onload = () => {
+
+    let visitas = localStorage.getItem("visitas");
+
+    if(visitas == null){
+      visitas = 1;
+    }else{
+      visitas = parseInt(visitas) + 1;
+    }
+
+    localStorage.setItem("visitas", visitas);
+
+    Swal.fire({
+      title:'🌸 Bienvenido',
+      text:`Has visitado esta página ${visitas} veces`,
+      icon:'success',
+      confirmButtonColor:'#d63384'
+    });
+
+    // SESSION STORAGE
+    sessionStorage.setItem("sesionActiva","true");
+
+    // COOKIE
+    document.cookie = "usuario=visitante; max-age=86400";
+  };
+
+  // ==============================
+  // GUARDAR NOMBRE
+  // ==============================
+
+  function guardarNombre(){
+
+    let nombre = document.getElementById("nombre").value;
+
+    if(nombre.trim() == ""){
+      Swal.fire({
+        icon:'warning',
+        title:'Campo vacío',
+        text:'Por favor escribe tu nombre'
+      });
+
+      return;
+    }
+
+    localStorage.setItem("nombreUsuario", nombre);
+
+    Swal.fire({
+      icon:'success',
+      title:'Nombre guardado',
+      text:`Bienvenido ${nombre}`
+    });
+  }
+
+  // ==============================
+  // ABRIR APLICACIONES
+  // ==============================
+
+  function abrirApp(ruta){
+
+    Swal.fire({
+      title:'Abriendo aplicación...',
+      timer:1200,
+      showConfirmButton:false,
+      icon:'info'
+    });
+
+    setTimeout(()=>{
+      window.location.href = ruta;
+    },1200);
+  }
+
+  // ==============================
+  // DRAG & DROP
+  // ==============================
+
+  const dragItem = document.getElementById("dragItem");
+  const dropZone = document.getElementById("dropZone");
+
+  dragItem.addEventListener("dragstart",(e)=>{
+    e.dataTransfer.setData("text","Elemento");
+  });
+
+  dropZone.addEventListener("dragover",(e)=>{
+    e.preventDefault();
+  });
+
+  dropZone.addEventListener("drop",(e)=>{
+    e.preventDefault();
+
+    dropZone.innerHTML = "🌸 Elemento soltado correctamente";
+
+    Swal.fire({
+      title:'Drag & Drop',
+      text:'Elemento colocado correctamente',
+      icon:'success'
+    });
+  });
+
+</script>
+
+</body>
+</html>

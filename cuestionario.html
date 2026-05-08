@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Cornelio Vega</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fff7e6, #ffffff);
+  text-align: center;
+}
+
+h1 {
+  color: #cc6600;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 70%;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.question {
+  margin: 15px 0;
+  text-align: left;
+}
+
+button {
+  padding: 12px 20px;
+  background: #ff9933;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🪗 ¿Qué tipo de fan de Cornelio Vega eres? 🪗</h1>
+
+<div class="container">
+
+<form id="quizForm">
+
+<!-- 10 preguntas -->
+<div class="question">
+<p>1. ¿Qué haces cuando escuchas una canción triste?</p>
+<label><input type="radio" name="q1" value="A"> Reflexiono</label><br>
+<label><input type="radio" name="q1" value="B"> La canto</label><br>
+<label><input type="radio" name="q1" value="C"> La ignoro</label>
+</div>
+
+<div class="question">
+<p>2. ¿Qué te gusta más?</p>
+<label><input type="radio" name="q2" value="A"> Letras profundas</label><br>
+<label><input type="radio" name="q2" value="B"> Ritmo pegajoso</label><br>
+<label><input type="radio" name="q2" value="C"> Ambiente alegre</label>
+</div>
+
+<div class="question">
+<p>3. ¿Dónde escuchas música?</p>
+<label><input type="radio" name="q3" value="A"> Solo/a</label><br>
+<label><input type="radio" name="q3" value="B"> Con amigos</label><br>
+<label><input type="radio" name="q3" value="C"> En fiestas</label>
+</div>
+
+<div class="question">
+<p>4. ¿Qué emoción te identifica?</p>
+<label><input type="radio" name="q4" value="A"> Nostalgia</label><br>
+<label><input type="radio" name="q4" value="B"> Amor</label><br>
+<label><input type="radio" name="q4" value="C"> Alegría</label>
+</div>
+
+<div class="question">
+<p>5. ¿Cómo reaccionas a una ruptura?</p>
+<label><input type="radio" name="q5" value="A"> Escucho música triste</label><br>
+<label><input type="radio" name="q5" value="B"> Canto canciones</label><br>
+<label><input type="radio" name="q5" value="C"> Salgo a distraerme</label>
+</div>
+
+<div class="question">
+<p>6. ¿Qué tipo de canciones prefieres?</p>
+<label><input type="radio" name="q6" value="A"> Lentas</label><br>
+<label><input type="radio" name="q6" value="B"> Románticas</label><br>
+<label><input type="radio" name="q6" value="C"> Alegres</label>
+</div>
+
+<div class="question">
+<p>7. ¿Cómo cantas?</p>
+<label><input type="radio" name="q7" value="A"> Con sentimiento</label><br>
+<label><input type="radio" name="q7" value="B"> Con pasión</label><br>
+<label><input type="radio" name="q7" value="C"> Divirtiéndome</label>
+</div>
+
+<div class="question">
+<p>8. ¿Qué haces en un concierto?</p>
+<label><input type="radio" name="q8" value="A"> Escucho atentamente</label><br>
+<label><input type="radio" name="q8" value="B"> Canto todo</label><br>
+<label><input type="radio" name="q8" value="C"> Bailo</label>
+</div>
+
+<div class="question">
+<p>9. ¿Cómo te describen?</p>
+<label><input type="radio" name="q9" value="A"> Sensible</label><br>
+<label><input type="radio" name="q9" value="B"> Apasionado/a</label><br>
+<label><input type="radio" name="q9" value="C"> Alegre</label>
+</div>
+
+<div class="question">
+<p>10. ¿Qué buscas en la música?</p>
+<label><input type="radio" name="q10" value="A"> Identificación</label><br>
+<label><input type="radio" name="q10" value="B"> Expresión</label><br>
+<label><input type="radio" name="q10" value="C"> Diversión</label>
+</div>
+
+<button type="button" onclick="calcularResultado()">Ver resultado</button>
+
+</form>
+
+<div class="result" id="resultado"></div>
+
+</div>
+
+<script>
+function calcularResultado() {
+  const form = document.forms["quizForm"];
+  let A = 0, B = 0, C = 0;
+
+  for (let i = 1; i <= 10; i++) {
+    const respuesta = form["q" + i].value;
+
+    if (!respuesta) {
+      alert("Responde todas las preguntas 😊");
+      return;
+    }
+
+    sessionStorage.setItem("q" + i, respuesta);
+
+    if (respuesta === "A") A++;
+    if (respuesta === "B") B++;
+    if (respuesta === "C") C++;
+  }
+
+  let resultado = "";
+
+  if (A >= B && A >= C) {
+    resultado = "💔 Eres un fan sentimental, amas las canciones profundas";
+  } else if (B >= A && B >= C) {
+    resultado = "🔥 Eres un fan apasionado, cantas con todo el corazón";
+  } else {
+    resultado = "🎉 Eres un fan alegre, disfrutas la música al máximo";
+  }
+
+  document.getElementById("resultado").textContent = resultado;
+}
+</script>
+
+</body>
+</html>

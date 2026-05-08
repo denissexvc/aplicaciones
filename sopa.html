@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sopa de Letras - Mi Villano Favorito</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ffe6e6, #fff);
+}
+
+h1 {
+  color: #cc0000;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(10, 42px);
+  gap: 5px;
+  justify-content: center;
+  margin: 20px;
+}
+
+.cell {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #ff4d4d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  background: white;
+}
+
+.selected { background: #ffd11a; }
+.found { background: #66ff99; }
+
+#wordList span {
+  margin: 5px;
+  padding: 6px 12px;
+  background: #ffcccc;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+.completed {
+  text-decoration: line-through;
+  background: #66ff99 !important;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  background: #ff4d4d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Sopa de Letras - Mi Villano Favorito ❤️</h1>
+
+<h3>Encuentra los personajes:</h3>
+<div id="wordList"></div>
+
+<div id="grid"></div>
+
+<button onclick="resetGame()">Reiniciar</button>
+
+<script>
+const words = ["GRU","MINION","LUCY","AGNES","MARGO","EDITH","VECTOR"];
+
+// Sopa REAL con palabras distribuidas (horizontal, vertical e invertidas)
+const gridLetters = [
+  "G","X","A","B","C","D","E","F","M","L",
+  "R","I","N","I","O","N","G","H","U","U",
+  "U","Y","C","K","L","M","N","O","C","C",
+  "A","G","N","E","S","Q","R","S","Y","Y",
+  "M","A","R","G","O","V","W","X","Z","K",
+  "E","D","I","T","H","A","B","C","D","E",
+  "V","E","C","T","O","R","L","M","N","O",
+  "P","Q","R","S","T","U","V","W","X","Y",
+  "Z","A","B","C","D","E","F","G","H","I",
+  "J","K","L","M","N","O","P","Q","R","S"
+];
+
+// POSICIONES válidas (para detectar palabras correctamente)
+const solutions = {
+  "GRU": [0,10,20],
+  "MINION": [11,12,13,14,15,16],
+  "LUCY": [9,19,29,39],
+  "AGNES": [30,31,32,33,34],
+  "MARGO": [40,41,42,43,44],
+  "EDITH": [50,51,52,53,54],
+  "VECTOR": [60,61,62,63,64,65]
+};
+
+const grid = document.getElementById("grid");
+const wordListDiv = document.getElementById("wordList");
+
+let selectedCells = [];
+let isMouseDown = false;
+let foundWords = JSON.parse(localStorage.getItem("foundWords")) || [];
+
+// Mostrar lista
+function renderWordList() {
+  wordListDiv.innerHTML = "";
+  words.forEach(word => {
+    const span = document.createElement("span");
+    span.textContent = word;
+    if (foundWords.includes(word)) span.classList.add("completed");
+    wordListDiv.appendChild(span);
+  });
+}
+
+// Crear grid
+gridLetters.forEach((letter, index) => {
+  const cell = document.createElement("div");
+  cell.classList.add("cell");
+  cell.textContent = letter;
+  cell.dataset.index = index;
+
+  cell.addEventListener("mousedown", () => {
+    isMouseDown = true;
+    selectCell(cell);
+  });
+
+  cell.addEventListener("mouseover", () => {
+    if (isMouseDown) selectCell(cell);
+  });
+
+  cell.addEventListener("mouseup", () => {
+    isMouseDown = false;
+    checkWord();
+  });
+
+  grid.appendChild(cell);
+});
+
+document.body.addEventListener("mouseup", () => isMouseDown = false);
+
+function selectCell(cell) {
+  if (!cell.classList.contains("found")) {
+    cell.classList.add("selected");
+    selectedCells.push(cell);
+  }
+}
+
+function checkWord() {
+  const indices = selectedCells.map(c => Number(c.dataset.index));
+
+  for (let word of words) {
+    const correct = solutions[word];
+
+    if (
+      JSON.stringify(indices) === JSON.stringify(correct) ||
+      JSON.stringify(indices.reverse()) === JSON.stringify(correct)
+    ) {
+      if (!foundWords.includes(word)) {
+        alert("🎉 ¡Encontraste: " + word + "!");
+
+        selectedCells.forEach(c => {
+          c.classList.remove("selected");
+          c.classList.add("found");
+        });
+
+        foundWords.push(word);
+        localStorage.setItem("foundWords", JSON.stringify(foundWords));
+        renderWordList();
+      }
+      selectedCells = [];
+      return;
+    }
+  }
+
+  selectedCells.forEach(c => c.classList.remove("selected"));
+  selectedCells = [];
+}
+
+function resetGame() {
+  localStorage.removeItem("foundWords");
+  location.reload();
+}
+
+renderWordList();
+</script>
+
+</body>
+</html>

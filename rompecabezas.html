@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Rompecabezas</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+/* Tablero */
+#tablero {
+    width: 480px;
+    height: 480px;
+    margin: 20px auto;
+    display: flex;
+    flex-wrap: wrap;
+    border: 3px solid #333;
+}
+
+/* Piezas */
+.pieza {
+    width: 120px;
+    height: 120px;
+    background-image: url("imagen.jpg");
+    background-size: 480px 480px;
+    border: 1px solid #fff;
+    box-sizing: border-box;
+    cursor: grab;
+}
+
+#mensaje {
+    font-size: 18px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧩 Rompecabezas</h1>
+
+<div id="tablero"></div>
+
+<p id="mensaje"></p>
+
+<button onclick="mezclar()">Mezclar</button>
+
+<script>
+const filas = 4;
+const columnas = 4;
+const tamaño = 120;
+const total = filas * columnas;
+
+const tablero = document.getElementById("tablero");
+
+let piezas = [];
+let arrastrada = null;
+
+// Crear piezas
+for (let i = 0; i < total; i++) {
+    const pieza = document.createElement("div");
+    pieza.classList.add("pieza");
+    pieza.setAttribute("draggable", true);
+
+    let x = (i % columnas) * tamaño;
+    let y = Math.floor(i / columnas) * tamaño;
+
+    pieza.dataset.correcta = `-${x}px -${y}px`;
+    pieza.style.backgroundPosition = pieza.dataset.correcta;
+
+    // Drag & Drop
+    pieza.addEventListener("dragstart", () => {
+        arrastrada = pieza;
+    });
+
+    pieza.addEventListener("dragover", (e) => {
+        e.preventDefault();
+    });
+
+    pieza.addEventListener("drop", () => {
+        if (arrastrada === pieza) return;
+
+        let temp = pieza.style.backgroundPosition;
+        pieza.style.backgroundPosition = arrastrada.style.backgroundPosition;
+        arrastrada.style.backgroundPosition = temp;
+
+        verificar();
+    });
+
+    piezas.push(pieza);
+    tablero.appendChild(pieza);
+}
+
+// Mezclar
+function mezclar() {
+    for (let i = piezas.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+
+        let temp = piezas[i].style.backgroundPosition;
+        piezas[i].style.backgroundPosition = piezas[j].style.backgroundPosition;
+        piezas[j].style.backgroundPosition = temp;
+    }
+
+    document.getElementById("mensaje").innerText = "";
+}
+
+// Verificar
+function verificar() {
+    let correcto = true;
+
+    piezas.forEach(p => {
+        if (p.style.backgroundPosition !== p.dataset.correcta) {
+            correcto = false;
+        }
+    });
+
+    if (correcto) {
+        document.getElementById("mensaje").innerText =
+            "🎉 ¡Completaste el rompecabezas!";
+    }
+}
+
+// Mezclar al iniciar
+mezclar();
+</script>
+
+</body>
+</html>

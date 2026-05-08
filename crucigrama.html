@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💛 Crucigrama Mi Villano Favorito 💛</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 20px auto;
+}
+
+td {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #555;
+    position: relative;
+}
+
+input {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    border: none;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.black {
+    background: #222;
+}
+
+.word {
+    background: #fff3a6;
+}
+
+.numero {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    font-size: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+}
+
+#resultado {
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💛 Crucigrama Mi Villano Favorito 💛</h1>
+
+<table id="grid"></table>
+
+<button onclick="verificar()">Verificar</button>
+<p id="resultado"></p>
+
+<h3>Pistas</h3>
+
+<p><b>Horizontales</b></p>
+<ul>
+<li>1. Villano principal</li>
+<li>3. Criaturas amarillas</li>
+<li>5. Hija mayor</li>
+<li>7. Hija pequeña</li>
+<li>9. Villano rival</li>
+</ul>
+
+<p><b>Verticales</b></p>
+<ul>
+<li>2. Nombre completo de Gru (inicio)</li>
+<li>4. Científico malvado</li>
+<li>6. Minion inteligente</li>
+<li>8. Nombre del unicornio</li>
+<li>10. Villano clásico</li>
+</ul>
+
+<script>
+// Tamaño
+const filas = 10;
+const columnas = 10;
+const grid = document.getElementById("grid");
+
+// Definir casillas activas (palabras)
+const activas = [
+"0-0","0-1","0-2", // GRU
+"2-1","2-2","2-3","2-4","2-5","2-6", // MINION
+"4-0","4-1","4-2","4-3", // MARGO
+"6-2","6-3","6-4","6-5","6-6", // AGNES
+"8-1","8-2","8-3","8-4","8-5", // VECTOR
+
+// verticales
+"0-4","1-4","2-4", // DRU
+"1-7","2-7","3-7","4-7", // NEFARIO
+"3-2","4-2","5-2","6-2", // KEVIN
+"5-5","6-5","7-5","8-5", // STUART
+"3-0","4-0","5-0","6-0","7-0","8-0" // FELONIUS
+];
+
+// Numeración
+const numeros = {
+"0-0":"1","0-4":"2","2-1":"3","1-7":"4",
+"4-0":"5","3-2":"6","6-2":"7","5-5":"8",
+"8-1":"9","3-0":"10"
+};
+
+// Respuestas
+const respuestas = {
+"0-0":"G","0-1":"R","0-2":"U",
+"2-1":"M","2-2":"I","2-3":"N","2-4":"I","2-5":"O","2-6":"N",
+"4-0":"M","4-1":"A","4-2":"R","4-3":"G","4-4":"O",
+"6-2":"A","6-3":"G","6-4":"N","6-5":"E","6-6":"S",
+"8-1":"V","8-2":"E","8-3":"C","8-4":"T","8-5":"O","8-6":"R",
+
+"0-4":"D","1-4":"R","2-4":"U",
+"1-7":"N","2-7":"E","3-7":"F","4-7":"A",
+"3-2":"K","4-2":"R","5-2":"V","6-2":"A",
+"5-5":"S","6-5":"E","7-5":"U","8-5":"O",
+"3-0":"F","4-0":"M","5-0":"L","6-0":"O","7-0":"N","8-0":"Y"
+};
+
+// Crear tabla
+for (let i = 0; i < filas; i++) {
+    let row = document.createElement("tr");
+
+    for (let j = 0; j < columnas; j++) {
+        let td = document.createElement("td");
+        let key = `${i}-${j}`;
+
+        if (activas.includes(key)) {
+            td.classList.add("word");
+
+            let input = document.createElement("input");
+            input.maxLength = 1;
+            input.id = "cell-" + key;
+
+            td.appendChild(input);
+
+            if (numeros[key]) {
+                let num = document.createElement("div");
+                num.classList.add("numero");
+                num.innerText = numeros[key];
+                td.appendChild(num);
+            }
+        } else {
+            td.classList.add("black");
+        }
+
+        row.appendChild(td);
+    }
+
+    grid.appendChild(row);
+}
+
+// Guardar cookies
+function guardar() {
+    let datos = {};
+    document.querySelectorAll("input").forEach(i => {
+        datos[i.id] = i.value;
+    });
+    document.cookie = "cruci=" + JSON.stringify(datos);
+}
+
+// Cargar cookies
+function cargar() {
+    let c = document.cookie.split("; ").find(x => x.startsWith("cruci="));
+    if (c) {
+        let data = JSON.parse(c.split("=")[1]);
+        for (let id in data) {
+            let el = document.getElementById(id);
+            if (el) el.value = data[id];
+        }
+    }
+}
+
+// Verificar
+function verificar() {
+    let ok = true;
+
+    for (let k in respuestas) {
+        let el = document.getElementById("cell-" + k);
+        if (!el || el.value.toUpperCase() !== respuestas[k]) {
+            ok = false;
+        }
+    }
+
+    document.getElementById("resultado").innerText =
+        ok ? "✅ Todo correcto" : "❌ Hay errores";
+
+    guardar();
+}
+
+// Eventos
+document.addEventListener("input", guardar);
+window.onload = cargar;
+</script>
+
+</body>
+</html>
